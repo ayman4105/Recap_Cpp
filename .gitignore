@@ -1,0 +1,8 @@
+
+# Build artifacts
+build/
+/project/telemetry
+*.o
+
+# IDE settings
+.vscode/
