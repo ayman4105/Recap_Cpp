@@ -1,8 +1,8 @@
 # 01 — Data Types & Input/Output
 
-## الفكرة
+## Concept
 
-اختيار النوع يعتمد على مجال القيم والدقة، مش الحجم فقط. على Ubuntu/GCC غالبًا int = 4 bytes وfloat = 4 bytes، لكن الأحجام العامة تعتمد على المنصة. الأنواع fixed-width من <cstdint> متاحة إذا كانت المنصة تدعم العرض المطلوب.
+Type selection depends on the value range and precision, not just size. On Ubuntu/GCC, int and float are commonly 4 bytes, but sizes depend on the platform. Fixed-width types from <cstdint> are available when the platform supports the requested width.
 
 | Type | Typical range/use |
 |---|---|
@@ -16,7 +16,7 @@
 
 ## int8_t and streams
 
-على GCC عادةً int8_t وuint8_t عبارة عن aliases لـ signed/unsigned char؛ لذلك الـ stream قد يقرأ أو يطبع Character بدل رقم.
+On GCC, int8_t and uint8_t are typically aliases for signed/unsigned char, so streams may read or print a character rather than a number.
 
 ```cpp
 #include <iostream>
@@ -29,10 +29,10 @@ int main() {
 }
 ```
 
-اقرأ في int أولًا، افحص المجال، ثم استخدم static_cast إذا كنت محتاج النوع الصغير. لقراءات CPU العشرية استخدم float أو double. افحص نجاح cin قبل استخدام القيمة.
+Read into an int first, check the range, then use static_cast if the smaller type is needed. Use float or double for fractional CPU readings. Check whether cin succeeded before using the value.
 
 ## Interview
 
-- Why does uint8_t print a character? لأنه على المنصة المعتادة alias لنوع char.
+- Why does uint8_t print a character? It is normally an alias for a character type on this platform.
 - How to output the numeric value? static_cast<int>(value).
-- Why use float for CPU usage? القراءات قد تكون عشرية.
+- Why use float for CPU usage? Readings may contain fractional values.

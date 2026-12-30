@@ -23,7 +23,7 @@ public: void f2() override {}
 | A* ptr = &obj3; | Yes | Public upcast |
 | B* ptr = &obj3; | Yes | Public upcast |
 
-Instantiation = إنشاء object، مش inheritance. Abstract class ممكن يكون لها pointer/reference. Pure virtual قد يكون لها definition خارج class لكنها تظل pure، والـ concrete derived يحتاج final overrider غير pure لكل virtual requirement.
+Instantiation means creating an object, not inheritance. An abstract class can have pointers or references to it. A pure virtual function may have a definition outside the class but remains pure; a concrete derived class needs a non-pure final overrider for each virtual requirement.
 
 ## Virtual destructor
 
@@ -32,7 +32,7 @@ A* ptr = new C();
 delete ptr;
 ```
 
-الـ derived destructor ثم base destructors تنفذ بشكل صحيح بسبب virtual destructor. حذف Derived object من خلال Base pointer بدون virtual destructor في الحالة المعتادة C++17 undefined behavior، وقد يؤدي إلى resource leaks. لا تصف النتيجة بأنها مضمونة.
+The derived destructor followed by the base destructors executes correctly because of the virtual destructor. In the usual C++17 case, deleting a derived object through a base pointer without a virtual destructor is undefined behavior and may cause resource leaks. Do not describe a particular outcome as guaranteed.
 
 ## Project
 ```cpp
@@ -42,4 +42,4 @@ public:
     virtual ~ILogSink() = default;
 };
 ```
-ILogSink abstract؛ ConsoleSinkImpl concrete بعد تنفيذ write. ونقدر نستخدم ILogSink* لربطه بـ ConsoleSinkImpl أو FileSinkImpl.
+ILogSink is abstract; ConsoleSinkImpl becomes concrete after implementing write. ILogSink* can point to ConsoleSinkImpl or FileSinkImpl.

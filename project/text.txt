@@ -1,0 +1,15 @@
+[TelemetryApp] [18:30:45] [CPU] [WARNING] CPU usage is 85%
+[TelemetryApp] [18:30:45] [CPU] [WARNING] CPU usage is 85%
+[TelemetryApp] [18:30:45] [CPU] [WARNING] CPU usage is 85%
+[TelemetryApp] [18:30:45] [CPU] [WARNING] CPU usage is 85%
+[TelemetryApp] [18:30:46] [GPU] [CRITICAL] GPU usage is 99%
+[TelemetryApp] [18:30:47] [RAM] [INFO] RAM usage is 50%
+[TelemetryApp] [18:30:45] [CPU] [WARNING] CPU usage is 85%
+[TelemetryApp] [18:30:46] [GPU] [CRITICAL] GPU usage is 99%
+[TelemetryApp] [18:30:47] [RAM] [INFO] RAM usage is 50%
+[TelemetryApp] [18:30:45] [CPU] [WARNING] CPU usage is 85%
+[TelemetryApp] [18:30:46] [GPU] [CRITICAL] GPU usage is 99%
+[TelemetryApp] [18:30:47] [RAM] [INFO] RAM usage is 50%
+[TelemetryApp] [18:30:45] [CPU] [WARNING] CPU usage is 85%
+[TelemetryApp] [18:30:46] [GPU] [CRITICAL] GPU usage is 99%
+[TelemetryApp] [18:30:47] [RAM] [INFO] RAM usage is 50%

@@ -1,7 +1,7 @@
 # 15 — Polymorphism, Vtable & Vptr
 
-Compile-time polymorphism: overloading مثل functions/operators.
-Runtime polymorphism: virtual dispatch حسب النوع الحقيقي للـ object.
+Compile-time polymorphism: overloading, such as function or operator overloading.
+Runtime polymorphism: virtual dispatch according to the dynamic type of the object.
 
 ```cpp
 class Base {
@@ -29,12 +29,12 @@ Derived f1
 Derived f2
 ```
 
-override يجعل الـ Compiler يتحقق أن الـ signature فعلًا overrides virtual function. non-virtual call يعتمد على static type.
+override makes the compiler verify that the signature overrides a virtual function. A non-virtual call depends on the static type.
 
 ## Typical implementation
 ```text
 Base* ptr -> Derived object -> vptr -> Derived vtable -> Derived::f1 code
 ```
-Vtable: جدول يحتوي virtual function entries (عادةً عناوين).
-Vptr: pointer داخل object يشير للجدول المناسب؛ لا يحتوي قائمة function pointers بنفسه.
-C++ standard لا يفرض وجود Vtable/Vptr؛ دي implementation strategy شائعة.
+Vtable: a table containing virtual function entries (typically addresses).
+Vptr: a pointer inside an object that refers to the appropriate table; it does not itself contain a list of function pointers.
+The C++ standard does not mandate Vtable/Vptr; they are a common implementation strategy.

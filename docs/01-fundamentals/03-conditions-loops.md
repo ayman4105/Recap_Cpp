@@ -2,7 +2,7 @@
 
 ## CPU Usage Analyzer
 
-تمرين البداية: قراءة CPU usage وتصنيفها. Thresholds: أكثر من 90 CRITICAL؛ أكثر من 75 WARNING؛ غير ذلك INFO، والمجال 0–100.
+Starting exercise: read CPU usage and classify it. Thresholds: greater than 90 is CRITICAL; greater than 75 is WARNING; otherwise INFO, within the valid range of 0–100.
 
 ```cpp
 #include <iostream>
@@ -20,7 +20,7 @@ int main() {
 }
 ```
 
-ترتيب else if يخلي المقارنات أبسط من تكرار حدود المجال. في المحاولة الأولى كان النوع int والحد 95 بدل 90 واستخدام & بدل &&.
+The ordering of else if simplifies comparisons without repeating range boundaries. The first attempt used int, 95 instead of 90, and & instead of &&.
 
 | Input | Expected |
 |---|---|
@@ -37,4 +37,4 @@ while (condition) { /* Check before execution */ }
 do { /* Execute at least once */ } while (condition);
 ```
 
-break ينهي أقرب Loop أو switch؛ continue ينتقل للتكرار التالي. Topic راجعناه ضمن الأساسيات دون تمرين مستقل على كل نوع Loop.
+break exits the nearest loop or switch; continue advances to the next iteration. This topic was reviewed as part of the fundamentals without a dedicated exercise for every loop type.

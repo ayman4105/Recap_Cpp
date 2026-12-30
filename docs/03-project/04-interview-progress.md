@@ -16,6 +16,17 @@
 | ILogSink | 10/10 | Ready |
 | ConsoleSinkImpl | 9/10 | Linked and tested |
 
+| FileSink header / implementation / test | 9.5 / 8 / 10 | Opening failures and stream state |
+| Vector + polymorphism exercise | 10/10 | Correct pointer storage |
+| auto copy vs reference (retest) | 10/10 | Local lifetime, pointer copies |
+| LogManager header and core implementation | 10/10 | Non-owning lifetime |
+| Integration test | 10/10 | Console and file output confirmed |
+| Null pointer guard | 9/10 | Diagnostic message |
+| File error handling | 7/10 | Check write state |
+| Failed constructor open — reassessment | 10/10 | Object still exists |
+| Strategy Pattern | 7/10 | Distinguish Strategy from OCP, pointer vs reference |
+| Phase 01 architecture explanation | 8/10 | One message, many sinks; no pop in Phase 01 |
+
 Scores are per exercise, not a verified assessment of interview readiness.
 
 ## Quick interview questions
@@ -30,11 +41,20 @@ Scores are per exercise, not a verified assessment of interview readiness.
 - Why does operator<< take and return std::ostream&?
 - Why did g++ main.cpp produce undefined reference and adding cpp expose multiple definition?
 
+## Phase 01 final answer
+
+See [Final Interview Summary](02-phase-01.md#final-interview-summary) in the project documentation.
+
+Points that needed correction in the answer:
+- Two sinks, not two messages.
+- write() is declared pure virtual in ILogSink and implemented in the concrete classes.
+- We pass a sink address (pointer), not a reference.
+- The manager stores a copy in the buffer and routes the current message; it does not pop the message.
+- Strategy means interchangeable implementations through an interface; OCP means extension without modifying the manager.
+
 ## Next session
 
-1. Prepare minimal CMake build configuration and verify it, or finish FileSink first if preferred.
-2. Implement FileSinkImpl.
-3. Implement LogManager + strategy via interface.
-4. Verify console and file outputs, routing to multiple sinks.
-5. Do daily problem-solving task (not yet recorded as completed).
-6. Begin Phase 02 only after Phase 01 is verified.
+1. Test nullptr and invalid file opening; check the error messages.
+2. Complete the daily problem-solving exercise (not yet recorded as solved).
+3. Start Phase 02: RAII, Copy & Move Semantics, Rule of 3/5/0, Smart Pointers and Data Sources.
+4. Module-library CMake, formal unit tests, Bazel and PlantUML are separately tracked grading items, not claimed complete.

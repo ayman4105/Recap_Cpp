@@ -9,6 +9,8 @@ add_executable(telemetry
     main.cpp
     src/LogMessage.cpp
     src/sinks/ConsoleSinkImpl.cpp
+    src/sinks/FileSinkImpl.cpp
+    src/LogManager.cpp
 )
 
 target_include_directories(telemetry PRIVATE

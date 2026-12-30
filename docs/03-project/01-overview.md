@@ -1,6 +1,6 @@
 # Telemetry Logging System — Overview
 
-Telemetry = جمع قياسات النظام (CPU/GPU/RAM). Logging = تحويل القياسات أو الأحداث إلى رسائل قابلة للتسجيل والتحليل. Source يمد النظام بالبيانات؛ Sink يستقبل المخرجات.
+Telemetry means collecting system measurements (CPU/GPU/RAM). Logging turns measurements or events into messages that can be recorded and analyzed. A source supplies data; a sink receives output.
 
 ```text
 Sources -> Formatter -> LogManager -> Buffer -> Sinks
@@ -9,7 +9,7 @@ Sources -> Formatter -> LogManager -> Buffer -> Sinks
                                             -> Network (future)
 ```
 
-دي صورة مبسطة للهدف النهائي وليست وصفًا لما تم تنفيذه بالكامل.
+This is a simplified view of the final goal, not a description of a fully implemented system.
 
 ## Five-day plan (target, not completed)
 
@@ -25,4 +25,6 @@ Phase 03 Factory/Builder and Phase 04 ThreadPool are bonuses; Phase 05 CommonAPI
 
 ## Current state
 
-Phase 01 is synchronous only. Raw sources, real timestamps, threshold inference, threads, network, JSON are not implemented yet. We use manually prepared messages. 5-day plan is a target; progress depends on practice and debugging time.
+Phase 01 synchronous core complete: LogMessage, ILogSink, ConsoleSinkImpl, FileSinkImpl, LogManager, operator<< bonus and CMake. Integration output confirmed on terminal and text.txt across repeated executions. Error checks were reviewed, but actual failure-path verification and independent buffer/unit tests remain pending.
+
+Raw sources, automatic timestamps, threshold inference, threads, network and JSON are not implemented yet. Messages are manually prepared. The five-day plan is a target; progress depends on practice and debugging time. See [Phase 01](02-phase-01.md), [testing checklist](08-error-handling-testing.md) and [interview progress](04-interview-progress.md).

@@ -17,10 +17,10 @@ std::string text = "CPU";
 | std::array | Fixed | Inline | at() |
 | std::vector | Dynamic | Elements dynamically allocated with default allocator | at() |
 
-الـ vector object نفسه قد يكون على stack، لكن الـ elements عادةً في dynamic storage. الـ array مش شرط stack؛ مكانها يتبع مكان الـ object. std::string تدير الذاكرة تلقائيًا وقد تخزن النص القصير داخل object (implementation-dependent).
+The vector object itself may live on the stack, but its elements are typically in dynamic storage. An array is not necessarily on the stack; its location depends on the containing object. std::string manages memory automatically and may store small strings within the object (implementation-dependent).
 
 ## Project
-Fixed capacity مع حجم معروف compile-time يناسب std::array. المشروع الأصلي Phase 04 يطلب RingBuffer يستخدم vector<optional<T>>؛ نلتزم بمتطلبه حتى لو اختيارات أخرى ممكنة.
+A fixed capacity known at compile time suits std::array. The original Phase 04 requires a RingBuffer using vector<optional<T>>; we will follow that requirement even though alternatives are possible.
 
 ## Interview
-Which container for 100 fixed readings? std::array اختيار جيد، بدون dynamic allocation للعناصر.
+Which container for 100 fixed readings? std::array is a good choice, without dynamic allocation for its elements.

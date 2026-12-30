@@ -17,9 +17,9 @@ r = b;  // Copy value into a
 *p = 50;
 r = 100;
 ```
-Final a=100, b=50. الـ reference alias للمتغير، لا يعاد ربطه بعد التهيئة.
+Final a=100, b=50. A reference is an alias for a variable and cannot be reseated after initialization.
 
-في المشروع write(const LogMessage& log) يمنع نسخ الرسالة وتعديلها من خلال هذا الـ reference.
+In the project, write(const LogMessage& log) avoids copying the message and prevents modifying it through that reference.
 
 ## Interview
-Why can a pointer be reseated but a reference cannot? pointer يحمل عنوانًا قابلًا للتعديل؛ reference يظل مرتبطًا بالشيء الذي تم تهيئته به.
+Why can a pointer be reseated but a reference cannot? A pointer holds an address that can change; a reference remains bound to the entity with which it was initialized.

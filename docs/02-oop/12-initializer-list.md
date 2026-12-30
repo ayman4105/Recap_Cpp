@@ -7,14 +7,14 @@ public:
     Sensor(int id) : id(id) {}
 };
 ```
-Initializer list تهيئ الـ member قبل جسم الـ constructor. Assignment داخل الجسم تعديل بعد مرحلة التهيئة، وقد يعني إنشاء ثم assignment لو الـ member object له constructor.
+An initializer list initializes members before the constructor body. Assignment in the body modifies them after initialization and may involve construction followed by assignment for class-type members.
 
-## حالات مهمة
+## Important cases
 
-1. const member: لا ينفع assignment بعد التهيئة؛ استخدم initializer list أو default member initializer.
-2. Reference member: لازم يرتبط عند التهيئة؛ assignment بعد كده يغيّر القيمة المشار إليها، لا الـ binding.
-3. Member without default constructor: لازم تمرر arguments لإنشاء الـ member.
-4. Base without default constructor: لازم تهيئ base subobject بالـ constructor المناسب.
+1. const member: cannot be assigned after initialization; use an initializer list or a default member initializer.
+2. Reference member: must be bound during initialization; later assignment changes the referenced value, not the binding.
+3. Member without a default constructor: pass arguments to construct the member.
+4. Base without a default constructor: initialize the base subobject with the appropriate constructor.
 
 ```cpp
 class Sensor {
@@ -25,7 +25,7 @@ public:
 };
 ```
 
-ترتيب تهيئة الـ members حسب ترتيب إعلانها في الـ class، وليس ترتيب كتابتها في initializer list.
+Members are initialized in their declaration order in the class, not the order written in the initializer list.
 
 ## Interview
-Member initializer list تُستخدم مع constructors، وليست syntax لـ setter العادي.
+A member initializer list belongs to constructors; it is not valid syntax for an ordinary setter.

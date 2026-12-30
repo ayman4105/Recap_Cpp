@@ -1,6 +1,6 @@
 # Bonus — Operator Overloading, friend & ostream
 
-Operator overloading يحدد سلوك operator موجود مع user-defined types.
+Operator overloading defines the behavior of an existing operator when used with user-defined types.
 
 ```cpp
 #include <iostream>
@@ -22,15 +22,15 @@ int main() {
 }
 ```
 
-- friend تمنح function محددة صلاحية الوصول للـ private/protected؛ ليست member function.
-- os reference للـ output stream الذي تم تمريره: std::cout أو file.
-- const Sensor& يمنع نسخ الـ Object والتعديل عليه عبر الـ reference.
-- return os يسمح بـ chaining مثل cout << s << 100.
-- لو استخدمنا cout داخل الـ function بدل os، الرسالة تذهب للشاشة حتى لو الاستدعاء file << s.
-- لو return type void فـ cout << s صالح، لكن cout << s << 100 يفشل لأن الناتج void.
+- friend grants a specific function access to private/protected members; it does not make it a member function.
+- os is a reference to the supplied output stream: std::cout or a file stream.
+- const Sensor& avoids copying the object and prevents modifying it through the reference.
+- return os enables chaining, such as cout << s << 100.
+- If cout is used inside the function instead of os, the message goes to the screen even when called as file << s.
+- If the return type is void, cout << s is valid, but cout << s << 100 fails because the first result is void.
 
 ## Project
-نفس operator<< ينسق LogMessage مرة واحدة ويستخدمه ConsoleSinkImpl وFileSinkImpl. لا نحتاج Getters حاليًا لمجرد الطباعة. تم اختيار فصل declaration في .hpp وdefinition في .cpp لتجنب multiple definition.
+The same operator<< formats LogMessage once and is used by ConsoleSinkImpl and FileSinkImpl. Getters are not currently needed just to print the message. The declaration is separated into .hpp and the definition into .cpp to avoid multiple definitions.
 
 ## Interview
-Why is operator<< a non-member here? لأن left operand هو ostream وليس LogMessage؛ friend يسمح بالوصول للـ private fields. Why return ostream&? Chaining and preserving the same stream.
+Why is operator<< a non-member here? Because its left operand is an ostream rather than LogMessage; friend allows access to private fields. Why return ostream&? Chaining and preserving the same stream.

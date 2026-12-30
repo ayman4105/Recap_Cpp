@@ -29,4 +29,4 @@ Typical placement: a/y .data; b/c .bss; d .rodata; x/p stack; allocated int heap
 ## new/delete vs malloc/free
 new creates objects and invokes constructors; delete destroys them and releases allocation. malloc allocates raw memory; free releases raw memory. Normal new throws std::bad_alloc on allocation failure; malloc returns null. Never mix allocation/deallocation families.
 
-لو خرج p من scope من غير delete أو مالك آخر للـ allocated memory يحدث leak. RAII والـ smart pointers هنراجعهم Phase 02.
+If p leaves scope without delete or another owner of the allocated memory, a leak occurs. RAII and smart pointers will be reviewed in Phase 02.

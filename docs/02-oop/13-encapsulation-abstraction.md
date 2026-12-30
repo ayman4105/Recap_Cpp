@@ -1,7 +1,7 @@
 # 13 — Encapsulation & Abstraction
 
-Encapsulation: تجميع البيانات والسلوك داخل class والتحكم في الوصول وحماية state/invariants.
-Abstraction: تقديم واجهة بسيطة وإخفاء تفاصيل التنفيذ غير المهمة للمستخدم.
+Encapsulation: group data and behavior within a class, control access and protect state and invariants.
+Abstraction: provide a simple interface and hide implementation details that the user does not need.
 
 ```cpp
 class CpuSensor {
@@ -12,7 +12,7 @@ public:
 };
 ```
 
-مثال Abstraction: المستخدم ينادي log(message) من غير تفاصيل formatting/routing/storage. لا يشترط virtual أو pure virtual لتحقيق abstraction؛ std::vector::push_back مثال.
+Abstraction example: the caller invokes log(message) without knowing the formatting, routing and storage details. Virtual or pure virtual functions are not required for abstraction; std::vector::push_back is an example.
 
 | Access | Own class | Derived (ordinary public inheritance) | External code |
 |---|---|---|---|
@@ -20,7 +20,7 @@ public:
 | protected | Yes | Yes | No |
 | private | Yes | No direct access | No |
 
-Friend access استثناء صريح. protected access له قيود إضافية عند الوصول عبر objects؛ مش مقتصر على أول derived class.
+Friend access is an explicit exception. Protected access has additional restrictions when accessing members through objects; it is not limited to the first derived class.
 
 ## Project
-LogMessage private members + friend محددة لطباعة الرسالة. ILogSink interface تخفي تفاصيل الكتابة.
+LogMessage uses private members and a specific friend function to format messages. ILogSink hides the details of writing.

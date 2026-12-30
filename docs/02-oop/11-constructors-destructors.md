@@ -1,6 +1,6 @@
 # 11 — Constructors & Destructors
 
-Constructor يبدأ تهيئة الـ object؛ اسم الـ class وبدون return type. يدعم overloading. Destructor اسمه ~ClassName ويحرر الموارد المملوكة للـ object. في C++17 لا يدعم overload لمجرد اختلاف parameters.
+A constructor initializes an object; it has the class name and no return type. Constructors support overloading. A destructor is named ~ClassName and releases resources owned by the object. In C++17, destructors cannot be overloaded by changing parameters.
 
 ```cpp
 #include <iostream>
@@ -28,7 +28,7 @@ D4
 D1
 ```
 
-Automatic objects في كل scope ينتهي عمرها بعكس ترتيب اكتمال الإنشاء. في الإجابة الأولى نسينا C1 وD1. Dynamic allocation لا يتحرر تلقائيًا لمجرد انتهاء scope للـ raw pointer.
+Automatic objects in a scope are destroyed in reverse order of completed construction. The first answer omitted C1 and D1. Dynamically allocated memory is not automatically freed when a raw pointer leaves scope.
 
 ## Interview
-Why destructors in reverse order? لأن آخر object تم إنشاؤه في الـ scope ممكن يعتمد على objects اتعملت قبله؛ C++ يضمن هذا الترتيب للـ automatic objects.
+Why are destructors called in reverse order? Objects created later may depend on earlier objects; C++ guarantees this destruction order for automatic objects.

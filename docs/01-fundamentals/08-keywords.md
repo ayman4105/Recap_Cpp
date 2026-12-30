@@ -1,9 +1,9 @@
 # 08 — const, constexpr, static, volatile
 
-- const: يمنع التعديل عبر الاسم أو الـ access path؛ يمكن التهيئة وقت Runtime.
-- constexpr: المتغير يجب تهيئته بـ constant expression؛ constexpr function قد تعمل compile-time أو runtime حسب الاستدعاء.
-- static local: يحتفظ بقيمته طوال عمر البرنامج؛ static at namespace scope controls linkage. static class members مرتبطة بالـ class.
-- volatile: يمنع حذف/دمج volatile accesses بطريقة تخالف semantics؛ مفيد مع memory-mapped I/O لكنه لا يحقق atomicity أو thread safety.
+- const: prevents modification through a name or access path; initialization may happen at runtime.
+- constexpr: a variable requires a constant expression for initialization; a constexpr function may execute at compile time or runtime depending on the call.
+- static local: retains its value for the program's lifetime; static at namespace scope controls linkage. Static class members belong to the class.
+- volatile: preserves volatile accesses in accordance with language semantics; useful for memory-mapped I/O, but provides neither atomicity nor thread safety.
 
 ```cpp
 int a=10, b=20;
@@ -27,4 +27,4 @@ void counter() {
 
 ## Interview
 Does volatile replace mutex or atomic? No.
-Difference between const and constexpr? const لا يعني compile-time، constexpr variable يتطلب constant expression.
+Difference between const and constexpr? const does not imply compile-time evaluation; a constexpr variable requires a constant expression.

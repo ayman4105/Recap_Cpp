@@ -5,7 +5,7 @@
 | Default member access | public | private |
 | Default inheritance | public | private |
 
-كلاهما يدعم OOP وconstructors وdestructors وvirtual functions. لا يوجد overhead بسبب اختلاف الكلمة نفسها. convention: struct للـ data holder وclass لحماية state؛ اختيارنا في المشروع class لرغبة المتعلم.
+Both support OOP, constructors, destructors and virtual functions. Neither keyword itself adds overhead. By convention, struct is used for data holders and class for protecting state. We chose class for this project according to the learner's preference.
 
 ```cpp
 struct Sensor { int id; float value; };
@@ -19,7 +19,7 @@ Level level = Level::CRITICAL;
 // std::uint8_t x = level; // Error
 auto x = static_cast<std::uint8_t>(level); // 2
 ```
-enum class scoped، ومفيش implicit conversion لأعداد حتى لو نفس underlying type. enum التقليدي غير scoped ويدعم integer promotion.
+enum class is scoped and does not implicitly convert to integers, even to its underlying type. A traditional enum is unscoped and supports integer promotion.
 
 ## Project
-Phase 01 severity is string؛ enum class هييجي في Phase 03.
+Phase 01 severity is a string; enum class will be introduced in Phase 03.

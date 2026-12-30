@@ -1,6 +1,6 @@
 # 10 — Classes, Objects, this & Shadowing
 
-Class هو blueprint؛ Object هو instance له state مستقل. الـ non-static data members منفصلة لكل object؛ الكود الخاص بالـ functions مش نسخة لكل object. sizeof يعتمد على data members وpadding والـ implementation overhead مثل vptr للأنواع polymorphic.
+A class is a blueprint; an object is an instance with its own state. Non-static data members are separate for each object; function code is not copied for every object. sizeof depends on the data members, padding and implementation overhead such as a vptr for polymorphic types.
 
 ```cpp
 class Sensor {
@@ -12,23 +12,23 @@ public:
     int getValue() const { return value; }
 };
 ```
-الـ parameter يخفي الـ member بسبب nearest scope؛ قيمة الـ object لا تتغير.
+The parameter hides the member because its scope is closer; the object value does not change.
 
 ```cpp
 void setValue(int value) {
     this->value = value;
 }
 ```
-this pointer يشير للـ object الحالي، ومتاح داخل non-static member functions. مش لازم تكتبه لو الأسماء مش متعارضة. static member function ليس لديها this.
+The this pointer refers to the current object and is available inside non-static member functions. Explicit use is unnecessary when names do not conflict. A static member function has no this pointer.
 
-## مثال التدريب
+## Practice example
 ```cpp
 void update(int value) {
     value += 5;
     this->value += value;
 }
 ```
-لو member=10 وupdate(20)، parameter=25 والـ member=35.
+If the member is 10 and update(20) is called, the parameter becomes 25 and the member becomes 35.
 
 | Expression | Meaning |
 |---|---|
@@ -38,4 +38,4 @@ void update(int value) {
 | return *this | Can return object reference for chaining |
 
 ## Interview
-sizeof class فيه int وfloat حجم كل واحد 4 bytes: غالبًا 8 bytes على المنصة المعتادة، مع مراعاة alignment/padding. Ordinary non-virtual functions لا تضيف مساحة لكل object.
+For a class containing int and float, each 4 bytes, sizeof is typically 8 bytes on the usual platform, subject to alignment and padding. Ordinary non-virtual functions do not add per-object space.

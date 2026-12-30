@@ -1,7 +1,7 @@
 # 14 — Inheritance & Composition
 
-Inheritance: IS-A relationship؛ ConsoleSinkImpl is an ILogSink.
-Composition: HAS-A relationship؛ LogManager has a buffer.
+Inheritance: IS-A relationship; ConsoleSinkImpl is an ILogSink.
+Composition: HAS-A relationship; LogManager has a buffer.
 
 | Base member | public inheritance | protected inheritance | private inheritance |
 |---|---|---|---|
@@ -9,7 +9,7 @@ Composition: HAS-A relationship؛ LogManager has a buffer.
 | protected | protected | protected | private |
 | private | No direct access | No direct access | No direct access |
 
-الـ private members في Base تظل موجودة في base subobject، لكن الـ derived لا يصل إليها مباشرة.
+The private members of Base remain in the base subobject, but the derived class cannot access them directly.
 
 ```cpp
 class Base {
@@ -24,7 +24,7 @@ public: int sum2() const { return x + y; }
 };
 ```
 
-Child وGrandChild يقدروا يوصلوا للاتنين؛ external code لا يقدر obj.x. لو بدلنا protected inheritance بـ private، Child يقدر، لكن GrandChild لا يقدر مباشرة. الوراثة public في الجيل التالي لا تعيد الـ private إلى public.
+Child and GrandChild can access both members; external code cannot access obj.x. If protected inheritance is replaced with private inheritance, Child can access them but GrandChild cannot directly. Public inheritance at the next level does not restore private access to public.
 
 ## Interview
-What is the difference between inheritance and composition? IS-A vs HAS-A، ولا تستخدم inheritance لمجرد إعادة استخدام الكود لو العلاقة مش مناسبة.
+What is the difference between inheritance and composition? IS-A vs HAS-A. Do not use inheritance merely for code reuse when the relationship is unsuitable.
