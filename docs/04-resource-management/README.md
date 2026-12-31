@@ -16,6 +16,11 @@ This folder continues the C++ fundamentals and OOP revision from topics 01–17.
 | 25 | [Rule of Three, Five and Zero](25-rule-of-three-five-zero.md) |
 | 26 | [Practical Exercise — Sensor Class](26-practical-sensor.md) |
 | 27 | [Resource Management in the Telemetry Project](27-telemetry-resource-management.md) |
+| 28 | [Unique Pointer — Exclusive Ownership](28-unique-ptr.md) |
+| 29 | [Shared Pointer — Shared Ownership](29-shared-ptr.md) |
+| 30 | [Weak Pointer — Non-owning Observation](30-weak-ptr.md) |
+| 31 | [Circular Ownership](31-circular-reference.md) |
+| 32 | [Smart Pointers — Revision Summary](32-smart-pointers-summary.md) |
 
 ## Progress and Evaluation
 
@@ -28,7 +33,10 @@ This folder continues the C++ fundamentals and OOP revision from topics 01–17.
 - [x] Move assignment
 - [x] RAII
 - [x] Rule of Three, Five and Zero
-- [ ] Smart pointers: unique_ptr, shared_ptr and weak_ptr (practical revision in progress)
+- [x] Smart pointers: unique_ptr, shared_ptr and weak_ptr (concepts and practical exercises covered)
+- [x] Circular ownership: concept and interview tracing reviewed
+- [ ] Circular ownership: independent implementation (deferred)
+- [ ] Smart pointer follow-up revision: move ownership, control blocks and weak_ptr lock lifetime
 - [ ] Telemetry Phase 2 implementation
 
 ### Practice results
@@ -43,8 +51,17 @@ This folder continues the C++ fundamentals and OOP revision from topics 01–17.
 | Final copy/move interview | 10/10 |
 | RAII interview | 9.5/10 |
 | Rule of Three/Five/Zero interview | 10/10 |
+| unique_ptr practical exercise | 9/10 |
+| unique_ptr interview | 9/10 |
+| shared_ptr practical exercise | 10/10 |
+| shared_ptr initial interview | 6.5/10 |
+| shared_ptr ownership follow-up | 9/10 |
+| weak_ptr practical exercise | 9/10 |
+| weak_ptr interview | 6/10 |
+| Circular ownership initial interview | 4/10 |
+| Circular ownership follow-up | 5/10 |
 
-The practical copy/move exercises scored 48/50. Continue revisiting pointer ownership and moved-from states.
+The practical copy/move exercises scored 48/50. Continue revisiting pointer ownership and moved-from states. The additional circular ownership exercise was deferred; it is not counted as completed. Telemetry Phase 2 is the next implementation stage.
 
 ## Related Documentation
 
